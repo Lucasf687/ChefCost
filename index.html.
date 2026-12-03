@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<title>ChefCost V5 — Le Carnet du Chef</title>
+<style>
+:root{--bg:#f6f7f5;--panel:#fff;--ink:#17211b;--muted:#69756d;--line:#e4e9e4;--accent:#276749;--accent2:#e8f3ec;--danger:#a33b32;--shadow:0 8px 28px rgba(24,44,31,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:#edf1ed;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fff0ee;color:var(--danger);border:1px solid #f1d2ce}button.small{padding:7px 10px;font-size:13px}
+header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}.brand span:last-child{color:var(--accent)}
+.wrap{max-width:1180px;margin:28px auto;padding:0 20px}.topline{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:750}.topline h1{font-size:28px;letter-spacing:-1px;margin:5px 0}.sub{color:var(--muted);margin:0}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow:auto}.tab{background:transparent;color:var(--muted);border-radius:9px 9px 0 0;padding:11px 15px;white-space:nowrap}.tab.active{color:var(--accent);background:var(--accent2);border-bottom:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.stat .label{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px;letter-spacing:-.7px}.stat small{color:var(--muted)}
+.card h2{font-size:17px;margin:0 0 14px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.cardhead h2{margin:0}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label{font-size:13px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#72a889;box-shadow:0 0 0 3px #e8f3ec}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:12px;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.empty{text-align:center;padding:35px 12px;color:var(--muted)}.pill{font-size:12px;background:var(--accent2);color:var(--accent);padding:4px 8px;border-radius:99px;font-weight:700}
+.hidden{display:none!important}.ingredient-line{display:grid;grid-template-columns:1.4fr .7fr .8fr 36px;gap:8px;align-items:end;margin-bottom:8px}.ingredient-line input,.ingredient-line select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}.ingredient-line button{padding:8px;background:#fff0ee;color:var(--danger)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:12px 14px;border-radius:10px;background:#f0f5f0;color:#46624f;font-size:13px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column}.topline h1{font-size:24px}}
+@media(max-width:480px){.wrap{padding:0 12px;margin:19px auto}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.card{padding:13px}.ingredient-line{grid-template-columns:1fr 1fr}.ingredient-line .ingname{grid-column:span 2}.ingredient-line button{grid-column:span 2}.row{flex-direction:column;gap:0}header{padding:0 14px}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.card,.stat{box-shadow:none;border:0;padding:0}.print-only{display:block!important}}
+
+/* ChefCost V2 — dark premium interface */
+:root{--bg:#0d1514;--panel:#172321;--ink:#edf5ee;--muted:#9aafa5;--line:#30423a;--accent:#65d5a0;--accent2:#203c31;--danger:#ff9187;--shadow:0 12px 35px rgba(0,0,0,.19)}
+body{background:radial-gradient(ellipse at 85% 0%,#1d3b31 0%,#0d1514 48%);min-height:100vh}
+header{background:#121f1ceF;border-color:#30443a;backdrop-filter:blur(16px)}
+.logo{background:linear-gradient(135deg,#62e6a3,#228d70);color:#082218;box-shadow:0 4px 18px #3dd99b44}
+.brand span:last-child{color:#70e1ac}
+.wrap{max-width:1220px;margin:34px auto}
+.eyebrow{color:#70e1ac}.topline h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-1.6px}
+.stat,.card{background:linear-gradient(150deg,#1b2b26,#15211e);border-color:#34483d;border-radius:20px}
+.stat strong{color:#f4fff8}.stat .label{color:#a5bdb0}
+button{background:linear-gradient(135deg,#6ae6a8,#3dbb87);color:#09291d;box-shadow:0 3px 14px #0002}
+button.secondary{background:#263b32;color:#d9f3e5;border:1px solid #3e584b}
+button.danger{background:#482a2b;color:#ffc1bc;border-color:#774644}
+.tab{color:#a5b8af}.tab.active{color:#89f1b8;background:#203e31;border-bottom-color:#73e8ac}
+.field input,.field select,.field textarea,.search,.ingredient-line input,.ingredient-line select{background:#111c19;color:#f2fff7;border-color:#3a5145}
+.field input:focus,.field select:focus{border-color:#65d5a0;box-shadow:0 0 0 3px #65d5a022}
+.field input::placeholder,.search::placeholder,.field textarea::placeholder{color:#82978c}
+.pill,.notice{background:#244534;color:#a6f2c6}.ingredient-line button{background:#472b2a;color:#ffc5be}
+th,td{border-bottom-color:#31473a}footer{color:#80978b}
+.hero-note{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:#1f3a2e;color:#a5f3c7;border:1px solid #3a694f;border-radius:99px;font-size:12px;font-weight:700}
+.v2-result{background:#223d30;border:1px solid #426e52;border-radius:16px;padding:17px;margin-top:12px}
+.v2-result strong{font-size:27px;color:#a5ffcb;display:block;margin:4px 0}
+.v2-result small{color:#b4d2bf}
+@media(max-width:480px){header .muted{display:none}.topline{gap:12px}.wrap{margin:18px auto}.stat,.card{border-radius:16px}.tabs{gap:2px}.tab{padding:10px 11px;font-size:13px}}
+@media print{body{background:white;color:#111}.card,.stat{background:white;color:#111}.v2-result{background:white;color:#111}}
+
+/* ChefCost Atelier V3 — editorial luxury dashboard */
+:root{--bg:#090e13;--panel:#111a20;--ink:#f3f5f2;--muted:#91a19e;--line:#26343a;--accent:#c6f47b;--accent2:#233126;--danger:#ff9187;--shadow:0 20px 55px rgba(0,0,0,.24)}
+html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(ellipse 75% 55% at 90% -8%,rgba(126,161,96,.18),transparent 80%),radial-gradient(ellipse 65% 40% at 0% 40%,rgba(49,91,92,.11),transparent 80%),#090e13;letter-spacing:-.01em}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+header{height:80px;padding:0 max(22px,calc((100vw - 1300px)/2));background:rgba(9,15,19,.78);border-color:#25332e;backdrop-filter:blur(20px)}
+.brand{font-size:23px;font-weight:850;letter-spacing:-1.2px}.brand span:last-child{color:#c6f47b}.logo{width:41px;height:41px;border-radius:13px;background:#c6f47b;color:#142010;font-size:23px;box-shadow:0 0 32px #c6f47b24}
+.header-status{display:flex;align-items:center;gap:9px;color:#b1c2b9;font-size:12px;letter-spacing:.03em}.status-dot{height:7px;width:7px;border-radius:50%;background:#c6f47b;box-shadow:0 0 12px #c6f47b}
+.wrap{max-width:1300px;margin:0 auto;padding:0 28px}.topline{position:relative;min-height:278px;padding:54px 0 34px;align-items:center;margin-bottom:8px;overflow:hidden}.topline:after{content:'C';position:absolute;right:13%;top:-85px;font-size:370px;font-weight:900;line-height:1;color:#c6f47b;opacity:.035;pointer-events:none}
+.hero-note{background:#c6f47b12;border:1px solid #c6f47b40;color:#c6f47b;letter-spacing:1.6px;font-size:10px;padding:9px 13px}
+.topline h1{font-size:clamp(36px,5vw,62px);line-height:1.08;letter-spacing:-2.8px;font-weight:830;margin:17px 0 14px}.topline h1 em{font-style:normal;color:#c6f47b}.sub{color:#a1b0ab;font-size:15px;max-width:540px}
+button{border-radius:12px;background:#c6f47b;color:#17220d;box-shadow:none;font-weight:750;transition:transform .18s,filter .18s,border-color .18s}button:active{transform:scale(.97)}button:hover{filter:brightness(1.07)}#newRecipeTop{padding:15px 20px;white-space:nowrap;position:relative;z-index:1}#newRecipeTop span{padding-left:12px}
+button.secondary{background:#202d30;color:#e3eae3;border:1px solid #344448}button.danger{background:#41272a;color:#ffc1bc;border-color:#694044}
+.tabs{position:relative;gap:6px;border:1px solid #27363a;background:#111b20;border-radius:16px;padding:6px;margin:0 0 24px;overflow:auto;scrollbar-width:none}.tab{border-radius:11px;background:transparent;color:#a1b1b1;padding:13px 20px;border:0!important;font-weight:650;box-shadow:none}.tab.active{color:#19230f;background:#c6f47b}
+.grid{gap:16px}.stats-grid{margin-bottom:22px}.stat,.card{border-radius:21px;border:1px solid #293a3d;background:linear-gradient(145deg,#172329,#10191e);box-shadow:0 15px 40px #00000017}.stat{padding:22px;position:relative;overflow:hidden}.stats-grid .stat:before{content:'';position:absolute;top:0;left:22px;width:40px;height:2px;background:#c6f47b}.stat .label{font-size:12px;color:#9eafab;font-weight:650}.stat strong{font-size:32px;letter-spacing:-1.5px;color:#f5f7f1}.stat small{color:#7e938e}.stats-grid .stat:nth-child(3){background:linear-gradient(140deg,#24382b,#172620)}.stats-grid .stat:nth-child(3) strong{color:#d2f89b}
+.card{padding:25px}.card h2{font-size:18px;letter-spacing:-.5px}.cardhead{margin-bottom:18px}.two{gap:18px}.muted{color:#9eaaa9}
+.field label{color:#b4c3bc}.field input,.field select,.field textarea,.search,.ingredient-line input,.ingredient-line select{background:#0d171c;border:1px solid #34464a;color:#edf4ed;border-radius:11px;padding:12px}.field input:focus,.field select:focus{border-color:#c6f47b;box-shadow:0 0 0 3px #c6f47b22;outline:none}.ingredient-line button{background:#4b2e2f;color:#ffd2c9}.pill{background:#2b3c2a;color:#d4f7aa}.notice{background:#1b2b26;color:#b3d2c0;border:1px solid #30443a;border-radius:12px}.empty{padding:50px 14px;color:#91a19e}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase}td,th{border-color:#2a3b3f}tr:hover td{background:#ffffff03}
+.v2-result{background:linear-gradient(135deg,#c6f47b,#96d988);border:0;border-radius:18px;color:#172414;padding:22px}.v2-result strong{color:#172414;font-size:35px}.v2-result small{color:#344d30}.v2-result .label{color:#344d30;font-weight:750}
+footer{color:#647a74;padding:34px}
+@media(max-width:800px){.topline{min-height:0;padding:38px 0 27px}.topline h1{font-size:42px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.wrap{padding:0 18px}}
+@media(max-width:480px){header{height:67px;padding:0 15px}.header-status{font-size:0}.header-status .status-dot{display:block}.brand{font-size:21px}.logo{width:35px;height:35px;font-size:19px}.wrap{padding:0 12px}.topline{padding:30px 4px 23px;gap:22px}.topline h1{font-size:38px;letter-spacing:-2px}.topline:after{font-size:230px;right:0;top:-20px}.sub{font-size:13px}.topline #newRecipeTop{width:100%;padding:14px}.stats-grid{gap:10px}.stat{padding:17px}.stats-grid .stat strong{font-size:25px}.card{padding:17px}.tabs{gap:2px;padding:5px}.tab{padding:11px 13px;font-size:12px}.ingredient-line{grid-template-columns:1fr 1fr}.row{flex-direction:column;gap:0}}
+@media print{body{background:#fff!important;color:#111!important}body:before,.topline:after{display:none!important}.card,.stat{background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#ddd}.v2-result{background:#fff!important;color:#111!important}}
+
+/* V4 — Identité culinaire : papier, tablier, cuivre et herbes fraîches */
+:root{--bg:#f4efe5;--panel:#fffaf0;--ink:#302a23;--muted:#776b5e;--line:#e4d7c3;--accent:#8d3c2f;--accent2:#f3e5d7;--danger:#a33b32;--shadow:0 12px 30px #493b2712}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 95% 0%,#e5d5b9 0,transparent 33%),repeating-linear-gradient(90deg,transparent 0,transparent 46px,#6c4a2805 47px,#6c4a2805 48px),#f4efe5;color:#302a23;font-family:Georgia,'Times New Roman',serif;letter-spacing:0}
+header{background:#302d27;border-bottom:3px solid #bb8b55;box-shadow:0 8px 24px #33271621;height:76px}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:-.7px;color:#fff4df;font-weight:700}
+.brand span:last-child{color:#e4b979}.logo{background:#a84b37;color:#fff5e3;border:1px solid #dca87d;border-radius:50%;font-family:Georgia,serif;box-shadow:none}
+.header-status{color:#e5d1b3;font-family:Arial,sans-serif}.status-dot{background:#d9a95e;box-shadow:none}
+.wrap{max-width:1280px}
+.topline{min-height:320px;padding:45px 38px;margin:26px 0 23px;border-radius:22px;background:linear-gradient(90deg,#2c3028 0%,#30382b 58%,#4e4b33 100%);box-shadow:0 18px 36px #30271927;overflow:hidden;border:1px solid #827253}
+.topline:after{content:'✦';font-size:330px;right:4%;top:-85px;color:#e7bc77;opacity:.13;transform:rotate(-18deg)}
+.hero-note{background:#ffffff12;border:1px solid #e8c98d88;color:#f4d49b;font:700 11px Arial,sans-serif;letter-spacing:2px}
+.topline h1{color:#fff7e8;font-size:clamp(39px,5vw,67px);font-weight:700;letter-spacing:-1.6px;line-height:1.07}
+.topline h1 em{color:#e8bc78;font-style:italic}.sub{color:#f0dfc8;font-size:16px;max-width:510px;line-height:1.6}
+button{background:#9e4935;color:#fff9ed;border-radius:9px;font-family:Arial,sans-serif;box-shadow:none;font-weight:700}
+button:hover{filter:brightness(1.07)}#newRecipeTop{background:#dcb378;color:#30291f;box-shadow:0 7px 22px #0003}
+button.secondary{background:#efe3d2;color:#593d2e;border:1px solid #dbc8af}button.danger{background:#fae9e5;color:#963c31}
+.tabs{background:#fffaf1;border:1px solid #e2d4c1;border-radius:13px;box-shadow:0 5px 16px #59432a0d}.tab{font-family:Arial,sans-serif;color:#796958}.tab.active{background:#8d3c2f;color:#fff8e9}
+.stat,.card{background:#fffaf1;border:1px solid #e4d6c2;box-shadow:0 10px 24px #4e3b230c;border-radius:15px}
+.stats-grid .stat:before{background:#bd8b52}.stats-grid .stat:nth-child(3){background:#e8eee1;border-color:#cdd8c2}.stats-grid .stat:nth-child(3) strong{color:#3f6245}
+.stat .label,.stat small{color:#7d6e5c;font-family:Arial,sans-serif}.stat strong{color:#382c23;font-family:Georgia,serif;font-size:34px}.card h2{color:#463529;font-size:21px;letter-spacing:-.3px}.muted{color:#817365}
+.field label{color:#6e5544;font-family:Arial,sans-serif}.field input,.field select,.field textarea,.search,.ingredient-line input,.ingredient-line select{background:#fffefa;border:1px solid #d8c6b0;color:#332c24;border-radius:8px;font-family:Arial,sans-serif}
+.field input:focus,.field select:focus{border-color:#a44d35;box-shadow:0 0 0 3px #a44d3522}.pill{background:#e9e8d8;color:#4f6841;font-family:Arial,sans-serif}.notice{background:#f0ecdf;color:#5d6049;border:1px solid #dfdac4}.empty{color:#8d7a67}
+.table,table{font-family:Arial,sans-serif}th{color:#8d7967}td,th{border-color:#e8dac7}tr:hover td{background:#a56c3507}
+.v2-result{background:linear-gradient(135deg,#d9e7ce,#f2eddb);border:1px solid #d5ddc8;color:#354b30}.v2-result strong{color:#355139}.v2-result .label,.v2-result small{color:#526a4c}
+footer{color:#8d7863;font-family:Arial,sans-serif}
+@media(max-width:800px){.topline{padding:35px 27px;min-height:0}.topline h1{font-size:47px}}
+@media(max-width:480px){header{height:66px}.brand{font-size:21px}.topline{margin:14px 0 18px;padding:29px 20px 24px;border-radius:15px}.topline h1{font-size:39px;letter-spacing:-1.2px}.topline:after{font-size:195px;right:-20px;top:-25px}.sub{font-size:14px}.stat strong{font-size:27px}.card{padding:17px}.tabs{gap:2px}.tab{font-size:12px;padding:11px 12px}}
+@media print{body{background:#fff!important;color:#111!important}.topline{display:none!important}.card,.stat{background:white!important;color:#111!important;box-shadow:none!important;border:0!important}}
+
+/* V5 — connexion et synchronisation */
+.account-tools{display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif}.account-tools button{font-size:12px;padding:9px 11px}.sync-indicator{font-size:11px;color:#f0d7b1;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-overlay{position:fixed;inset:0;z-index:100;background:#1a1715b8;display:flex;align-items:center;justify-content:center;padding:18px}.auth-box{width:min(440px,100%);background:#fffaf1;border:1px solid #d5bda2;border-radius:16px;padding:24px;box-shadow:0 20px 70px #0005}.auth-box h2{margin:0 0 7px}.auth-box p{color:#665747}.auth-box input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #d4c3ae;border-radius:8px;background:#fff;color:#302a23}.auth-box .actions button{flex:1}.auth-error{color:#9e342b;font:13px Arial,sans-serif;white-space:pre-wrap}.auth-box .secondary{background:#eee3d2}.auth-close{float:right}.cloud-notice{margin:10px 0;padding:12px;background:#f1e7d8;border:1px solid #d8c6b0;border-radius:10px;color:#554331;font:13px Arial,sans-serif}
+@media(max-width:600px){.account-tools{gap:4px}.account-tools button{padding:7px;font-size:11px}.sync-indicator{display:none}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">C</div>Chef<span>Cost</span></div><div class="account-tools"><span class="sync-indicator" id="syncStatus">Mode local</span><button class="secondary" id="authOpen">Se connecter</button><button class="secondary hidden" id="authLogout">Déconnexion</button></div></header>
+<main class="wrap">
+ <div class="topline"><div><div class="hero-note">✦ LE CARNET DU CHEF · ÉDITION 05</div><h1>Chaque recette<br><em>a sa signature.</em></h1><p class="sub">Votre carnet de cuisine professionnel : fiches techniques, prix de revient et savoir-faire, réunis au même endroit.</p></div><button id="newRecipeTop">＋ Nouvelle recette <span aria-hidden="true">↗</span></button></div>
+ <div id="cloudNotice" class="cloud-notice">Mode local : vos données restent sur cet appareil. Connectez-vous pour activer la sauvegarde en ligne.</div>
+ <div class="grid stats-grid">
+  <div class="stat"><div class="label">Recettes enregistrées</div><strong id="statRecipes">0</strong><small>Dans votre bibliothèque</small></div>
+  <div class="stat"><div class="label">Ingrédients référencés</div><strong id="statIngredients">0</strong><small>Prix d'achat enregistrés</small></div>
+  <div class="stat"><div class="label">Coût moyen / portion</div><strong id="statCost">0,00 €</strong><small>Sur les recettes calculées</small></div>
+  <div class="stat"><div class="label">Recette la plus chère</div><strong id="statHighest">—</strong><small id="statHighestCost">Coût par portion</small></div>
+ </div>
+ <nav class="tabs no-print">
+  <button class="tab active" data-tab="dashboard">◈ &nbsp; Aperçu</button><button class="tab" data-tab="recipes">▤ &nbsp; Recettes</button><button class="tab" data-tab="ingredients">◫ &nbsp; Ingrédients</button><button class="tab" data-tab="editor">✎ &nbsp; Éditeur</button>
+ </nav>
+ <section id="dashboard" class="view">
+  <div class="two">
+   <div class="card"><div class="cardhead"><h2>Dernières recettes</h2><button class="secondary small" data-go="recipes">Tout voir</button></div><div id="recentRecipes"></div></div>
+   <div class="card"><h2>Démarrer rapidement</h2><p class="muted">1. Ajoutez vos ingrédients et leurs prix d'achat. 2. Créez une recette. 3. Ajoutez les quantités utilisées pour calculer automatiquement le coût matière.</p><div class="actions"><button data-go="ingredients">Ajouter un ingrédient</button><button class="secondary" data-go="editor">Créer une recette</button></div><div class="notice">Vos données sont enregistrées dans ce navigateur sur cet appareil. Pensez à exporter une sauvegarde régulièrement.</div></div>
+  </div>
+ </section>
+ <section id="recipes" class="view hidden">
+  <div class="card"><div class="cardhead"><h2>Bibliothèque de recettes</h2><button id="newRecipe">＋ Nouvelle recette</button></div><input class="search" id="recipeSearch" placeholder="Rechercher une recette…"><div id="recipeTable" style="margin-top:12px"></div></div>
+ </section>
+ <section id="ingredients" class="view hidden">
+  <div class="two">
+   <div class="card"><div class="cardhead"><h2>Référentiel ingrédients</h2><span class="pill" id="ingredientCount">0 ingrédient</span></div><div id="ingredientTable"></div></div>
+   <div class="card"><h2 id="ingredientFormTitle">Ajouter un ingrédient</h2><form id="ingredientForm">
+    <input type="hidden" id="ingredientId"><div class="field"><label>Nom de l'ingrédient</label><input id="ingredientName" required placeholder="Ex. Beurre doux"></div>
+    <div class="row"><div class="field"><label>Prix d'achat (€)</label><input id="ingredientPrice" type="number" min="0" step="0.001" required placeholder="Ex. 8.50"></div><div class="field"><label>Quantité achetée</label><input id="ingredientQty" type="number" min="0.001" step="0.001" value="1" required></div></div>
+    <div class="field"><label>Unité d'achat et d'utilisation</label><select id="ingredientUnit"><option value="kg">kg (utilisation en g)</option><option value="L">L (utilisation en ml)</option><option value="pièce">pièce</option></select></div>
+    <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondary" id="cancelIngredient">Effacer</button></div>
+    <p class="muted" style="font-size:12px">Saisissez le prix du conditionnement et sa quantité (ex. 2,50 € pour 0,25 kg). Pour les ingrédients au poids, utilisez les grammes dans les recettes ; pour les liquides, les millilitres.</p>
+   </form></div>
+  </div>
+ </section>
+ <section id="editor" class="view hidden">
+  <div class="two">
+   <div class="card">
+    <div class="cardhead"><h2 id="editorTitle">Nouvelle fiche technique</h2><span class="pill">Éditeur</span></div>
+    <form id="recipeForm">
+     <input type="hidden" id="recipeId">
+     <div class="field"><label>Nom de la recette</label><input id="recipeName" required placeholder="Ex. Paris-Brest"></div>
+     <div class="row"><div class="field"><label>Catégorie</label><input id="recipeCategory" placeholder="Dessert, entrée…"></div><div class="field"><label>Nombre de portions</label><input id="recipeYield" type="number" min="1" step="1" value="10" required></div></div>
+     <div class="field"><label>Notes / préparation (facultatif)</label><textarea id="recipeNotes" rows="2" placeholder="Étapes, cuisson, dressage…"></textarea></div>
+     <div class="cardhead" style="margin-top:16px"><h2>Ingrédients</h2><button type="button" class="secondary small" id="addLine">＋ Ajouter une ligne</button></div>
+     <div class="ingredient-line muted" style="font-size:11px;font-weight:700"><span class="ingname">INGRÉDIENT</span><span>QUANTITÉ</span><span>UNITÉ</span><span></span></div>
+     <div id="ingredientLines"></div>
+     <div class="actions" style="margin-top:16px"><button type="submit">Enregistrer la recette</button><button type="button" class="secondary" id="resetRecipe">Nouvelle fiche</button></div>
+    </form>
+   </div>
+   <div class="card">
+    <h2>Calcul de rentabilité <span class="pill">V2</span></h2>
+    <div class="field"><label>Nombre de portions à produire</label><input id="calcYield" type="number" min="1" value="10"></div>
+    <div class="stat" style="background:var(--accent2);box-shadow:none"><div class="label">Coût matière total</div><strong id="totalCost">0,00 €</strong><small>Pour la quantité sélectionnée</small></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="stat"><div class="label">Coût / portion</div><strong id="unitCost">0,00 €</strong></div><div class="stat"><div class="label">Coût matière %</div><strong id="foodCost">—</strong></div></div>
+    <div class="field" style="margin-top:12px"><label>Prix de vente TTC par portion (€)</label><input id="sellingPrice" type="number" min="0" step="0.01" placeholder="Ex. 18.00"></div>
+    <div class="row"><div class="field"><label>TVA sur la vente (%)</label><select id="vatRate"><option value="10">10 % — restauration sur place</option><option value="5.5">5,5 %</option><option value="20">20 %</option><option value="0">0 %</option></select></div><div class="field"><label>Objectif coût matière (%)</label><input id="targetFoodCost" type="number" min="1" max="100" step="0.5" value="30"></div></div>
+     <div class="v2-result"><div class="label">Prix de vente conseillé TTC</div><strong id="recommendedPrice">—</strong><small>Calculé à partir du coût matière unitaire et de l'objectif, sur prix de vente HT</small></div>
+     <div class="stat" style="box-shadow:none;margin-top:12px"><div class="label">Marge brute matière indicative / portion (HT)</div><strong id="grossMargin">—</strong><small>Prix de vente HT moins coût matière saisi. Hors main-d’œuvre, charges et autres frais. Pour une analyse HT fiable, saisissez vos prix d’achat hors taxes.</small></div>
+    <div class="actions no-print" style="margin-top:14px"><button type="button" id="printRecipe" class="secondary">Imprimer / PDF</button></div>
+    <div class="notice">Le calcul suppose que les unités sont cohérentes : grammes pour kg, ml pour litre et pièces pour pièce. Les pertes et rendements ne sont pas encore intégrés.</div>
+   </div>
+  </div>
+ </section>
+ <section id="printArea" class="print-only hidden"></section>
+ <div class="actions no-print" style="margin-top:18px"><button class="secondary small" id="exportData">Exporter mes données (JSON)</button><label class="secondary small" style="border-radius:10px;padding:8px 11px;cursor:pointer">Importer une sauvegarde<input id="importData" type="file" accept=".json,application/json" hidden></label><button class="danger small" id="resetAll">Réinitialiser les données</button></div>
+</main><footer>ChefCost V5 · Sauvegarde locale et synchronisation Supabase après connexion. Conservez des exports JSON réguliers.</footer>
+<div class="auth-overlay hidden" id="authOverlay" role="dialog" aria-modal="true" aria-label="Connexion ChefCost"><div class="auth-box"><button type="button" class="secondary auth-close" id="authClose">✕</button><h2>Mon espace ChefCost</h2><p>Connectez-vous pour retrouver vos recettes sur téléphone et ordinateur.</p><form id="authForm"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="vous@restaurant.fr"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"><div class="actions"><button type="button" id="authSignIn">Connexion</button><button type="button" class="secondary" id="authSignUp">Créer un compte</button></div></form><p id="authMessage" class="auth-error" aria-live="polite"></p><p style="font-size:12px">Un e-mail de confirmation peut être nécessaire avant la première connexion.</p></div></div>
+<script>
+const KEY='chefCost_v1'; // V2 keeps the existing browser storage key
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{ingredients:[],recipes:[]}}catch{return{ingredients:[],recipes:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();scheduleCloudSave()}
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const uid=()=>Math.random().toString(36).slice(2,10);
+function unitCost(i){return i.unit==='kg'?i.price/(i.qty*1000):i.unit==='L'?i.price/(i.qty*1000):i.price/i.qty}
+function ingredientAmountCost(line){const i=db.ingredients.find(x=>x.id===line.ingredientId);if(!i)return 0;return unitCost(i)*Number(line.qty||0)}
+function recipeCost(r){return (r.lines||[]).reduce((s,l)=>s+ingredientAmountCost(l),0)}
+function fmtQty(n){return Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:3})}
+function go(tab){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='recipes')renderRecipes();if(tab==='ingredients')renderIngredients()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function renderAll(){renderDashboard();renderRecipes();renderIngredients();updateCalc()}
+function renderDashboard(){
+ $('statRecipes').textContent=db.recipes.length;$('statIngredients').textContent=db.ingredients.length;
+ const costs=db.recipes.filter(r=>r.yield>0).map(r=>recipeCost(r)/r.yield);$('statCost').textContent=costs.length?money(costs.reduce((a,b)=>a+b,0)/costs.length):money(0);
+ const high=[...db.recipes].sort((a,b)=>recipeCost(b)/b.yield-recipeCost(a)/a.yield)[0];$('statHighest').textContent=high?high.name:'—';$('statHighestCost').textContent=high?money(recipeCost(high)/high.yield)+' / portion':'Coût par portion';
+ $('recentRecipes').innerHTML=db.recipes.length?`<table><thead><tr><th>Recette</th><th>Portions</th><th class="num">Coût / portion</th></tr></thead><tbody>${db.recipes.slice(-5).reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${r.yield}</td><td class="num">${money(recipeCost(r)/r.yield)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucune recette pour le moment.<br>Créez votre première fiche technique.</div>';
+}
+function renderRecipes(){
+ const q=($('recipeSearch')?.value||'').toLowerCase();const arr=db.recipes.filter(r=>r.name.toLowerCase().includes(q)||(r.category||'').toLowerCase().includes(q));
+ $('recipeTable').innerHTML=arr.length?`<table><thead><tr><th>Recette</th><th>Portions</th><th class="num">Coût total</th><th class="num">Coût / portion</th><th></th></tr></thead><tbody>${arr.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="muted">${esc(r.category||'')}</div></td><td>${r.yield}</td><td class="num">${money(recipeCost(r))}</td><td class="num"><b>${money(recipeCost(r)/r.yield)}</b></td><td class="num"><button class="secondary small" onclick="editRecipe('${r.id}')">Ouvrir</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucune recette trouvée.</div>';
+}
+$('recipeSearch').addEventListener('input',renderRecipes);
+function renderIngredients(){
+ $('ingredientCount').textContent=db.ingredients.length+' ingrédient'+(db.ingredients.length>1?'s':'');
+ $('ingredientTable').innerHTML=db.ingredients.length?`<table><thead><tr><th>Ingrédient</th><th>Conditionnement</th><th class="num">Prix / unité</th><th></th></tr></thead><tbody>${db.ingredients.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${fmtQty(i.qty)} ${i.unit}</td><td class="num">${money(unitCost(i)*(i.unit==='kg'||i.unit==='L'?1000:1))} / ${i.unit==='kg'?'kg':i.unit==='L'?'L':'pièce'}</td><td class="num"><button class="secondary small" onclick="editIngredient('${i.id}')">Modifier</button></td></tr>`).join('')}</tbody></table>`:"<div class='empty'>Ajoutez vos ingrédients et prix d'achat.</div>";
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('ingredientForm').onsubmit=e=>{e.preventDefault();const id=$('ingredientId').value;const obj={id:id||uid(),name:$('ingredientName').value.trim(),price:+$('ingredientPrice').value,qty:+$('ingredientQty').value,unit:$('ingredientUnit').value};if(id)db.ingredients=db.ingredients.map(x=>x.id===id?obj:x);else db.ingredients.push(obj);clearIngredient();save()};
+function clearIngredient(){$('ingredientForm').reset();$('ingredientId').value='';$('ingredientQty').value=1;$('ingredientFormTitle').textContent='Ajouter un ingrédient'}
+window.editIngredient=id=>{const i=db.ingredients.find(x=>x.id===id);if(!i)return;$('ingredientId').value=i.id;$('ingredientName').value=i.name;$('ingredientPrice').value=i.price;$('ingredientQty').value=i.qty;$('ingredientUnit').value=i.unit;$('ingredientFormTitle').textContent='Modifier un ingrédient';window.scrollTo({top:0,behavior:'smooth'})};
+$('cancelIngredient').onclick=clearIngredient;
+function addLine(line={}){const div=document.createElement('div');div.className='ingredient-line';div.innerHTML=`<select class="ingname"><option value="">Choisir un ingrédient</option>${db.ingredients.map(i=>`<option value="${i.id}">${esc(i.name)} (${i.unit==='kg'?'g':i.unit==='L'?'ml':'pièce'})</option>`).join('')}</select><input class="lineqty" type="number" min="0" step="0.001" placeholder="Qté"><select class="lineunit"><option value="g">g</option><option value="ml">ml</option><option value="pièce">pièce</option></select><button type="button" title="Supprimer">×</button>`;div.querySelector('.ingname').value=line.ingredientId||'';div.querySelector('.lineqty').value=line.qty??'';div.querySelector('.lineunit').value=line.unit||'g';div.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',updateCalc));div.querySelector('button').onclick=()=>{div.remove();updateCalc()};$('ingredientLines').append(div)}
+function readLines(){return [...$('ingredientLines').children].map(d=>({ingredientId:d.querySelector('.ingname').value,qty:+d.querySelector('.lineqty').value,unit:d.querySelector('.lineunit').value})).filter(l=>l.ingredientId&&l.qty>0)}
+$('addLine').onclick=()=>addLine();
+function resetRecipe(){ $('recipeForm').reset();$('recipeId').value='';$('recipeYield').value=10;$('ingredientLines').innerHTML='';addLine();$('editorTitle').textContent='Nouvelle fiche technique';$('calcYield').value=10;$('sellingPrice').value='';$('vatRate').value='10';$('targetFoodCost').value='30';updateCalc()}
+$('resetRecipe').onclick=resetRecipe;
+$('newRecipe').onclick=$('newRecipeTop').onclick=()=>{resetRecipe();go('editor')};
+window.editRecipe=id=>{const r=db.recipes.find(x=>x.id===id);if(!r)return;go('editor');$('recipeId').value=r.id;$('recipeName').value=r.name;$('recipeCategory').value=r.category||'';$('recipeYield').value=r.yield;$('recipeNotes').value=r.notes||'';$('ingredientLines').innerHTML='';(r.lines||[]).forEach(addLine);if(!r.lines?.length)addLine();$('editorTitle').textContent='Modifier : '+r.name;$('calcYield').value=r.yield;$('sellingPrice').value=r.sellingPrice||'';$('vatRate').value=String(r.vatRate??10);$('targetFoodCost').value=r.targetFoodCost||30;updateCalc()};
+$('recipeForm').onsubmit=e=>{e.preventDefault();const id=$('recipeId').value;const obj={id:id||uid(),name:$('recipeName').value.trim(),category:$('recipeCategory').value.trim(),yield:+$('recipeYield').value,notes:$('recipeNotes').value.trim(),lines:readLines(),sellingPrice:+$('sellingPrice').value||0,vatRate:+$('vatRate').value,targetFoodCost:+$('targetFoodCost').value};if(!obj.lines.length){alert('Ajoutez au moins un ingrédient avec une quantité.');return}if(id)db.recipes=db.recipes.map(r=>r.id===id?obj:r);else db.recipes.push(obj);save();$('recipeId').value=obj.id;$('editorTitle').textContent='Modifier : '+obj.name;alert('Recette enregistrée.');};
+function currentRecipeDraft(){return {yield:+$('recipeYield').value||1,lines:readLines()}}
+function draftCost(){return currentRecipeDraft().lines.reduce((s,l)=>{const i=db.ingredients.find(x=>x.id===l.ingredientId);if(!i)return s;const factor=i.unit==='kg'&&l.unit==='g'||i.unit==='L'&&l.unit==='ml'?1:i.unit==='pièce'&&l.unit==='pièce'?1:0;return s+(factor?unitCost(i)*l.qty:0)},0)}
+function updateCalc(){if(!$('totalCost'))return;const base=+$('recipeYield').value||1,target=+$('calcYield').value||base;const baseCost=draftCost();const total=baseCost*target/base;const unit=target?total/target:0;$('totalCost').textContent=money(total);$('unitCost').textContent=money(unit);const price=+$('sellingPrice').value||0;const vat=+$('vatRate').value||0;const targetPct=+$('targetFoodCost').value||30;const priceHT=price/(1+vat/100);$('foodCost').textContent=priceHT?((unit/priceHT)*100).toFixed(1).replace('.',',')+' %':'—';$('grossMargin').textContent=price?money(priceHT-unit):'—';$('recommendedPrice').textContent=unit>0&&target>0?money(unit/(target/100)*(1+vat/100)):'—'}
+['recipeYield','calcYield','sellingPrice','vatRate','targetFoodCost'].forEach(id=>$(id).addEventListener('input',updateCalc));
+$('printRecipe').onclick=()=>{const name=$('recipeName').value||'Fiche technique';const base=+$('recipeYield').value||1;const target=+$('calcYield').value||base;const lines=readLines();const total=draftCost()*target/base;const unit=target?total/target:0;const rows=lines.map(l=>{const i=db.ingredients.find(x=>x.id===l.ingredientId);return `<tr><td>${esc(i?.name||'')}</td><td>${fmtQty(l.qty)} ${l.unit}</td><td>${money(ingredientAmountCost(l))}</td></tr>`}).join('');$('printArea').innerHTML=`<div style="font-family:Arial;padding:20px"><h1>ChefCost — ${esc(name)}</h1><p>${esc($('recipeCategory').value)} · ${target} portions</p><p><b>Coût total estimé :</b> ${money(total)} · <b>Coût par portion :</b> ${money(unit)}</p><table style="width:100%;border-collapse:collapse" border="1" cellpadding="8"><thead><tr><th>Ingrédient</th><th>Quantité</th><th>Coût base</th></tr></thead><tbody>${rows}</tbody></table><h3>Préparation</h3><p>${esc($('recipeNotes').value).replace(/\n/g,'<br>')}</p><p style="color:#777;font-size:11px">Document généré avec ChefCost. Coûts estimatifs selon les prix saisis.</p></div>`;$('printArea').classList.remove('hidden');window.print();$('printArea').classList.add('hidden')};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chef-cost-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.ingredients)||!Array.isArray(d.recipes))throw 0;if(confirm('Remplacer les données actuelles par cette sauvegarde ?')){db=d;save();alert('Sauvegarde importée.')}}catch{alert('Fichier de sauvegarde invalide.')}e.target.value=''};
+$('resetAll').onclick=()=>{if(confirm('Supprimer toutes les recettes et tous les ingrédients de ce navigateur ? Cette action est irréversible.')){db={ingredients:[],recipes:[]};save();resetRecipe();clearIngredient()}};
+renderAll();resetRecipe();
+initCloud();
+
+// ChefCost V5 — Authentification et stockage sécurisé (RLS) via API Supabase.
+// La clé publiable est destinée au navigateur; ne jamais y mettre une clé secrète.
+const SUPABASE_URL='https://jnrvmvrearcmkewpkcoa.supabase.co';
+const SUPABASE_KEY='sb_publishable_EfSBb8ceFdSk9HByQvpGFw_PcOLm_88';
+const SESSION_KEY='chefCost_supabase_session_v5';
+let cloudSession=null, cloudTimer=null, cloudBusy=false, cloudPending=false, cloudReady=false;
+const cloudHeaders=(token,extra={})=>({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json',...extra});
+function cloudStatus(t){$('syncStatus').textContent=t}
+function cloudNotice(t){$('cloudNotice').textContent=t}
+function cloudError(e){return (e?.message||String(e)||'Erreur inconnue')}
+async function cloudRequest(path,opts={}){
+ const res=await fetch(SUPABASE_URL+path,opts);let data=null;try{data=await res.json()}catch{}
+ if(!res.ok)throw Error(data?.msg||data?.message||data?.error_description||data?.error||('HTTP '+res.status));return data;
+}
+function setSession(s){cloudSession=s;try{if(s)localStorage.setItem(SESSION_KEY,JSON.stringify(s));else localStorage.removeItem(SESSION_KEY)}catch{};updateAccountUI()}
+function updateAccountUI(){const on=!!cloudSession?.access_token;$('authOpen').textContent=on?(cloudSession.user?.email||'Mon compte'):'Se connecter';$('authLogout').classList.toggle('hidden',!on)}
+async function freshToken(){
+ if(!cloudSession)return null;
+ if(cloudSession.expires_at&&Date.now()/1000<cloudSession.expires_at-90)return cloudSession.access_token;
+ if(!cloudSession.refresh_token)throw Error('Session expirée : reconnectez-vous.');
+ const d=await cloudRequest('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});
+ setSession({...d,expires_at:Math.floor(Date.now()/1000)+d.expires_in});return cloudSession.access_token;
+}
+async function cloudRead(){const token=await freshToken();const user=cloudSession.user;if(!user?.id)throw Error('Utilisateur non identifié');const rows=await cloudRequest('/rest/v1/chef_cost_data?select=payload&user_id=eq.'+encodeURIComponent(user.id),{headers:cloudHeaders(token)});return rows?.[0]?.payload??null}
+async function cloudWrite(){if(!cloudSession||!cloudReady)return; if(cloudBusy){cloudPending=true;return}cloudBusy=true;cloudStatus('Synchronisation…');try{
+ const token=await freshToken();const payload=JSON.parse(JSON.stringify(db));
+ await cloudRequest('/rest/v1/chef_cost_data?on_conflict=user_id',{method:'POST',headers:cloudHeaders(token,{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({user_id:cloudSession.user.id,payload})});
+ cloudStatus('Sauvegardé en ligne');cloudNotice('Connecté : vos recettes sont sauvegardées dans votre espace personnel Supabase.');
+ }catch(e){cloudStatus('Erreur de sauvegarde');cloudNotice('La sauvegarde en ligne a échoué : '+cloudError(e)+'. Exportez vos données JSON pour éviter toute perte.');}finally{cloudBusy=false;if(cloudPending){cloudPending=false;cloudWrite()}}
+}
+function scheduleCloudSave(){if(!cloudSession||!cloudReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudWrite,800)}
+async function activateCloud(){cloudReady=false;cloudStatus('Chargement du compte…');try{
+ const remote=await cloudRead();
+ if(remote&&Array.isArray(remote.ingredients)&&Array.isArray(remote.recipes)){
+  const localHasData=db.ingredients.length||db.recipes.length;
+  if(localHasData&&JSON.stringify(db)!==JSON.stringify(remote)){
+   const useLocal=confirm('Des données sont déjà enregistrées en ligne.\n\nOK : remplacer les données EN LIGNE par les données locales de cet appareil.\nAnnuler : charger les données EN LIGNE (vos données locales actuelles seront conservées dans un fichier de sauvegarde JSON si vous les exportez d’abord).');
+   if(useLocal){cloudReady=true;await cloudWrite();return}
+  }
+  db=remote;localStorage.setItem(KEY,JSON.stringify(db));renderAll();resetRecipe();
+ }else if(db.ingredients.length||db.recipes.length){
+  if(!confirm('Importer vos recettes et ingrédients locaux dans votre compte en ligne ?\n\nOK : importer. Annuler : conserver uniquement les données locales pour le moment.')){cloudStatus('Import en attente');cloudNotice('Connecté, mais synchronisation suspendue. Déconnectez-vous puis reconnectez-vous pour choisir à nouveau.');return}
+ }
+ cloudReady=true;await cloudWrite();
+ }catch(e){cloudStatus('Connexion incomplète');cloudNotice('Impossible de charger le compte : '+cloudError(e)+'. Les données locales restent disponibles.');}
+}
+function openAuth(){$('authMessage').textContent='';$('authOverlay').classList.remove('hidden')}
+function closeAuth(){$('authOverlay').classList.add('hidden')}
+$('authOpen').onclick=()=>cloudSession?alert('Compte : '+(cloudSession.user?.email||'connecté')):openAuth();
+$('authClose').onclick=closeAuth;
+$('authOverlay').addEventListener('click',e=>{if(e.target===$('authOverlay'))closeAuth()});
+async function authenticate(kind){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||password.length<8){$('authMessage').textContent='Saisissez un e-mail et un mot de passe de 8 caractères minimum.';return}
+ $('authMessage').textContent='Veuillez patienter…';try{
+ const endpoint=kind==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
+ const d=await cloudRequest(endpoint,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ if(!d.access_token){$('authMessage').textContent='Compte créé. Vérifiez votre boîte e-mail (et les spams), confirmez votre adresse puis revenez vous connecter.';return}
+ setSession({...d,expires_at:Math.floor(Date.now()/1000)+d.expires_in});closeAuth();await activateCloud();
+ }catch(e){$('authMessage').textContent=cloudError(e)}
+}
+$('authSignIn').onclick=()=>authenticate('login');$('authSignUp').onclick=()=>authenticate('signup');
+$('authForm').onsubmit=e=>{e.preventDefault();authenticate('login')};
+$('authLogout').onclick=async()=>{
+ if(!confirm('Vous déconnecter ? Les données locales resteront sur cet appareil.'))return;
+ clearTimeout(cloudTimer);if(cloudReady)await cloudWrite();
+ try{const token=await freshToken();await cloudRequest('/auth/v1/logout',{method:'POST',headers:cloudHeaders(token)})}catch{}
+ cloudReady=false;setSession(null);cloudStatus('Mode local');cloudNotice('Mode local : connectez-vous pour activer la sauvegarde en ligne.');
+};
+async function initCloud(){try{const raw=localStorage.getItem(SESSION_KEY);if(raw){const s=JSON.parse(raw);if(s?.access_token){setSession(s);await activateCloud();return}}}catch{}cloudStatus('Mode local');updateAccountUI()}
+
+</script></body></html>
